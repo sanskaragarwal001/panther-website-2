@@ -1,1 +1,55 @@
 import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-background: #121414;
+  --color-on-surface: #e2e2e2;
+  --color-brand-red: #E62B1E;
+  --color-on-surface-variant: #e7bdb7;
+  --color-surface-container: #1e2020;
+  --color-surface-container-lowest: #0c0f0f;
+
+  /* Spacing Scale System */
+  --spacing-xs: 4px;
+  --spacing-sm: 12px;
+  --spacing-base: 8px;
+  --spacing-md: 24px;
+  --spacing-lg: 48px;
+  --spacing-xl: 80px;
+  --spacing-margin-mobile: 16px;
+  --spacing-margin-desktop: 64px;
+  --spacing-gutter: 24px;
+
+  /* Typography Design Tokens */
+  --font-label-sm: "JetBrains Mono", monospace;
+  --font-label-md: "JetBrains Mono", monospace;
+  --font-body-lg: "Inter", sans-serif;
+  --font-body-md: "Inter", sans-serif;
+  --font-display-lg: "Archivo Narrow", sans-serif;
+  --font-headline-lg: "Archivo Narrow", sans-serif;
+  --font-headline-xl: "Archivo Narrow", sans-serif;
+}
+
+/* Custom Component Utilities */
+@utility glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@utility glass-card-hover {
+  border-color: var(--color-brand-red);
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@utility timeline-line {
+  background: linear-gradient(to bottom, var(--color-brand-red), var(--color-brand-red) 50%, transparent);
+}
+
+/* Base custom resets */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-surface-container-lowest); }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-brand-red); }
