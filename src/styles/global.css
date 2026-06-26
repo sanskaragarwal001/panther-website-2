@@ -1,10 +1,10 @@
-import "tailwindcss";
+@import "tailwindcss";
 
 @theme {
   /* Colors */
   --color-background: #121414;
   --color-on-surface: #e2e2e2;
-  --color-brand-red: #E62B1E;
+  --color-brand-red: #e62b1e;
   --color-on-surface-variant: #e7bdb7;
   --color-surface-container: #1e2020;
   --color-surface-container-lowest: #0c0f0f;
@@ -45,11 +45,25 @@ import "tailwindcss";
 }
 
 @utility timeline-line {
-  background: linear-gradient(to bottom, var(--color-brand-red), var(--color-brand-red) 50%, transparent);
+  background: linear-gradient(
+    to bottom,
+    var(--color-brand-red),
+    var(--color-brand-red) 50%,
+    transparent
+  );
 }
 
 /* Base custom resets */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--color-surface-container-lowest); }
-::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-brand-red); }
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface-container-lowest);
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-red);
+}
