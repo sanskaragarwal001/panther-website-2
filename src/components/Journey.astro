@@ -1,0 +1,99 @@
+---
+const timeline = [
+  {
+    year: "2014",
+    title: "Panther Established",
+    desc: "First E-Rickshaw Launched, pioneering clean mobility.",
+    label: "FOUNDATION",
+    inverse: false,
+  },
+  {
+    year: "2015",
+    title: "Production Expansion",
+    desc: "Expanded production to include heavy-duty Cargo Vehicles.",
+    label: "GROWTH",
+    inverse: true,
+  },
+  {
+    year: "2016",
+    title: "Li-Ion Revolution",
+    desc: "Introduced Advanced Li-Ion Battery Tech for longer life cycles.",
+    label: "INNOVATION",
+    inverse: false,
+  },
+  {
+    year: "2023",
+    title: "Global Footprint",
+    desc: "Reached 50,000+ Vehicles on Road & International Exports.",
+    label: "MILESTONE",
+    inverse: true,
+  },
+];
+---
+
+<section
+  class="py-xl px-margin-mobile md:px-margin-desktop relative overflow-hidden"
+>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-md sm:mb-xl">
+      <h2
+        class="font-headline-xl text-3xl sm:text-4xl uppercase tracking-tight mb-xs font-bold"
+      >
+        Our <span class="text-brand-red">Journey</span>
+      </h2>
+      <div class="w-16 sm:w-24 h-1 bg-brand-red mx-auto"></div>
+    </div>
+
+    <div class="relative py-base sm:py-lg">
+      <div
+        class="absolute left-4 md:left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 timeline-line opacity-30 hidden sm:block"
+      >
+      </div>
+
+      <div class="space-y-sm sm:space-y-xl">
+        {
+          timeline.map((item) => (
+            <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between group w-full">
+              <div
+                class={`w-full sm:w-1/2 sm:pr-md md:pr-lg text-left sm:text-right hidden sm:block ${item.inverse ? "sm:order-2 sm:text-left sm:pl-md md:pl-lg sm:pr-0" : ""}`}
+              >
+                <div class="glass-card p-sm sm:p-md inline-block rounded-sm">
+                  <span class="font-label-md text-xs text-brand-red font-semibold">
+                    {item.year}
+                  </span>
+                  <h4 class="font-headline-lg text-2xl uppercase font-bold mt-xs">
+                    {item.title}
+                  </h4>
+                  <p class="text-xs sm:text-sm text-on-surface-variant mt-xs leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+
+              <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-brand-red rounded-full ring-4 ring-brand-red/20 z-10 hidden sm:block" />
+
+              <div
+                class={`w-full sm:w-1/2 sm:pl-md md:pl-lg text-left ${item.inverse ? "sm:order-1 sm:text-right sm:pr-md md:pr-lg sm:pl-0" : ""}`}
+              >
+                <div class="sm:hidden glass-card p-sm rounded-sm w-full border-l-4 border-l-brand-red">
+                  <span class="font-label-md text-xs text-brand-red font-semibold">
+                    {item.year}
+                  </span>
+                  <h4 class="font-headline-lg text-base uppercase font-bold mt-1">
+                    {item.title}
+                  </h4>
+                  <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+                <span class="hidden sm:inline font-headline-xl text-3xl md:text-5xl lg:text-6xl text-white/5 font-bold group-hover:text-brand-red/10 transition-colors uppercase tracking-widest">
+                  {item.label}
+                </span>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
