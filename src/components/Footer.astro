@@ -1,0 +1,107 @@
+---
+import { FileQuestionMark, ArrowUp } from "@lucide/astro";
+---
+
+<footer class="bg-surface-container-lowest border-t border-white/10 pt-xl">
+  <div
+    class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md lg:gap-xl pb-xl"
+  >
+    <div class="space-y-sm">
+      <h3 class="font-headline-xl text-2xl font-bold text-brand-red uppercase">
+        Panther
+      </h3>
+      <p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+        Pioneering ultra-reliable commercial electric mobility solutions built
+        exclusively for Indian logistics.
+      </p>
+      <div class="flex space-x-sm pt-xs text-on-surface-variant">
+        <a
+          class="hover:text-brand-red transition-colors"
+          href="#"
+          aria-label="Facebook"><FileQuestionMark class="w-4 h-4" /></a
+        >
+        <a
+          class="hover:text-brand-red transition-colors"
+          href="#"
+          aria-label="Twitter"><FileQuestionMark class="w-4 h-4" /></a
+        >
+        <a
+          class="hover:text-brand-red transition-colors"
+          href="#"
+          aria-label="Instagram"><FileQuestionMark class="w-4 h-4" /></a
+        >
+        <a
+          class="hover:text-brand-red transition-colors"
+          href="#"
+          aria-label="LinkedIn"><FileQuestionMark class="w-4 h-4" /></a
+        >
+      </div>
+    </div>
+
+    <div class="space-y-xs sm:space-y-sm">
+      <h4
+        class="font-label-md text-xs sm:text-sm uppercase text-white font-semibold tracking-wider"
+      >
+        Quick Links
+      </h4>
+      <div
+        class="flex flex-col space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-on-surface-variant"
+      >
+        <a class="hover:text-brand-red transition-colors" href="#"
+          >Lineup Vehicles</a
+        >
+        <a class="hover:text-brand-red transition-colors" href="#"
+          >Dealership Application</a
+        >
+        <a class="hover:text-brand-red transition-colors" href="#"
+          >Why Electric</a
+        >
+        <a class="hover:text-brand-red transition-colors" href="#"
+          >Company Profile</a
+        >
+      </div>
+    </div>
+
+    <div class="space-y-xs sm:space-y-sm">
+      <h4
+        class="font-label-md text-xs sm:text-sm uppercase text-white font-semibold tracking-wider"
+      >
+        Contact
+      </h4>
+      <div
+        class="flex flex-col space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-on-surface-variant"
+      >
+        <p>Corporate HQ, New Delhi, India</p>
+        <p>support@panthervehicles.com</p>
+        <p>+91 (11) 4000-XXXX</p>
+      </div>
+    </div>
+
+    <div class="space-y-xs sm:space-y-sm">
+      <h4
+        class="font-label-md text-xs sm:text-sm uppercase text-white font-semibold tracking-wider"
+      >
+        Scroll Top
+      </h4>
+      <button
+        class="bg-surface-container hover:bg-brand-red text-on-surface hover:text-white p-3 rounded-sm transition-all"
+        id="scroll-to-top"
+        aria-label="Scroll to Top"
+      >
+        <ArrowUp class="w-5 h-5 mx-auto" />
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="px-margin-mobile md:px-margin-desktop py-md border-t border-white/5 text-center font-label-sm text-[10px] sm:text-xs text-on-surface-variant tracking-wider"
+  >
+    © 2026 Panther Electric Vehicles. Built for Power. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+  document.getElementById("scroll-to-top")?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
