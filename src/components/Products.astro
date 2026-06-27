@@ -1,0 +1,85 @@
+---
+const products = [
+  {
+    name: "Super Deluxe",
+    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCGVeNCze1iQyHOBAdm4-3GHah9mFhWtTb9kTjWqR7QDfIlj15Uy5s2bvyDKkd3ypNUNmRo5xSAVDVWRmyYNGLw0lVhJHLt1vbXkYzRqyqTr0Il3Hmvw2bSuj7NPLdJRCL0Qlvsc4_a5XuvvbXwGkV9rd-JG-bfTlvNoHwsZjboNVL8fLZ9Ux_NpuBA4888cbC1vnRXn_n990tR45pcU_hTiyoAU_AFV6MqrmlJdHwxZBJrmPrmdDv1aKZ1SOvyZVqaifDUsxzwycA",
+    range: "120 KM",
+    payload: "600 KG",
+    battery: "Li-Ion 48V",
+  },
+  {
+    name: "Panther XL",
+    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCKXmU1zhq6qLSmpArJ6EI5B8NaqZO345DgcSkFnW8wCys5NgOS1_IQgPmx3IblYUB64DhK5T0bAtraLYSZe6JYugCvrpjelDCFkFoD0Fl9yDg-PwyBXwG7Rt1__MnMs-UWtc4ON-uE58sOykQIxpJYI_4_lA5ovSJn6WOhPnk1x1ZYeEgE7r4l0I8uYZEvHEjPoC1ujXilAXGUTAB_PfHSMnkm97Y4BKuBOyELer__pblFp8LQ-3CgY89Fzx_ASZ1OvAxL1Od9YIU",
+    range: "120 KM",
+    payload: "600 KG",
+    battery: "Li-Ion 48V",
+  },
+  {
+    name: "XL Cargo",
+    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDyryZPICt7qtW1FGutox-jPBbiUGoJKOZ7EMpR-JrISZEKya-zxb2Rcicb5gFKAVOIOek58TyIO8vzKMWo9mXjLzSqAkU8vbDf21Q8KQ-vlmO6ujiEciO1fUwsvn9okNHXCBE9UWEUuKSfW8gwrGqYYxfRMKHmFgOpfKozy6UYxBfQDbpq7_jg4ag6GLD9u7j8HRwveVnK193NbfsSuW9oXQ-I1DjI0C3DNvdtE7DD43DOEhS69Tqsc19Qtko0IPGxDHR8hB3mbA4",
+    range: "120 KM",
+    payload: "800 KG",
+    battery: "Li-Ion 48V",
+  },
+  {
+    name: "XL Plus",
+    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCIKcJe3aeBSLHR9-I7ufqIh3cF-CHvlm9xBD-Q0wV_JKuU-znR3oRFs-dS1pUKX3iE7amcvVkDEXNwDUiL7arA194mXSuuagzYu0CxGnxXSVtbhnBAEm5MR7EWd-hdxJff5ILxBc1Sy1GUW6Gb67CNbgT-f_xe22aOSuHJmRMbvvgJhHgK5qfWc2YTUlClNLlt_Ler_S5xYHgXTg1_mbHb6CQTa03gQ2a2_-1WfxvZfG0XZTS5XK6RVy3o2hdScwzr0VzWBvPFle4",
+    range: "140 KM",
+    payload: "650 KG",
+    battery: "Li-Ion 48V High",
+  },
+];
+---
+
+<section
+  class="py-xl px-margin-mobile md:px-margin-desktop bg-surface-container"
+>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-md sm:mb-xl">
+      <h2
+        class="font-headline-xl text-3xl sm:text-4xl uppercase tracking-tight mb-xs font-bold"
+      >
+        Product <span class="text-brand-red">Lineup</span>
+      </h2>
+      <div class="w-16 sm:w-24 h-1 bg-brand-red mx-auto"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-sm sm:gap-gutter">
+      {
+        products.map((p) => (
+          <div class="glass-card p-sm sm:p-lg flex flex-col sm:flex-row items-center gap-sm sm:gap-md relative overflow-hidden group rounded-sm">
+            <div class="w-full sm:w-1/2 flex justify-center">
+              <img
+                alt={`Panther ${p.name}`}
+                class="w-[70%] sm:w-full h-auto transform group-hover:scale-105 transition-transform duration-500 object-contain"
+                src={p.img}
+              />
+            </div>
+            <div class="w-full sm:w-1/2 space-y-xs sm:space-y-sm">
+              <h3 class="font-headline-lg text-xl sm:text-2xl uppercase text-brand-red font-bold">
+                {p.name}
+              </h3>
+              <div class="grid grid-cols-1 font-label-sm text-[11px] sm:text-xs">
+                <div class="flex justify-between border-b border-white/5 py-1.5">
+                  <span class="text-on-surface-variant">RANGE</span>
+                  <span class="text-on-surface font-medium">{p.range}</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 py-1.5">
+                  <span class="text-on-surface-variant">PAYLOAD</span>
+                  <span class="text-on-surface font-medium">{p.payload}</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 py-1.5">
+                  <span class="text-on-surface-variant">BATTERY</span>
+                  <span class="text-on-surface font-medium">{p.battery}</span>
+                </div>
+              </div>
+              <button class="w-full bg-brand-red text-white py-sm font-label-md text-xs uppercase tracking-widest hover:brightness-110 mt-sm transition-all active:scale-[0.98]">
+                Enquire Now
+              </button>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
