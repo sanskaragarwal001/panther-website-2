@@ -1,0 +1,61 @@
+---
+import { ShieldCheck, Wrench, Container, Zap } from "@lucide/astro";
+
+const features = [
+  {
+    icon: ShieldCheck,
+    title: "Proven Reliability",
+    desc: "10+ years of trusted performance and durability in the toughest Indian environments.",
+  },
+  {
+    icon: Wrench,
+    title: "Low Maintenance",
+    desc: "Designed to minimize service needs and costs, ensuring your vehicle stays on the road longer.",
+  },
+  {
+    icon: Container,
+    title: "Built for Tough Roads",
+    desc: "Heavy-duty chassis and advanced suspension designed for any terrain or heavy load.",
+  },
+  {
+    icon: Zap,
+    title: "Efficient Power",
+    desc: "Optimized for maximum range and profitability with high-density Li-Ion technology.",
+  },
+];
+---
+
+<section
+  class="py-xl px-margin-mobile md:px-margin-desktop bg-surface-container-lowest"
+>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-md sm:mb-xl">
+      <h2
+        class="font-headline-xl text-3xl sm:text-4xl uppercase tracking-tight mb-xs font-bold"
+      >
+        Why Choose <span class="text-brand-red">Panther</span>
+      </h2>
+      <div class="w-16 sm:w-24 h-1 bg-brand-red mx-auto"></div>
+    </div>
+
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm sm:gap-gutter"
+    >
+      {
+        features.map((feature) => (
+          <div class="glass-card hover:glass-card-hover p-sm sm:p-lg group rounded-sm">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center bg-brand-red/10 text-brand-red mb-sm sm:md group-hover:bg-brand-red group-hover:text-white transition-all duration-300 rounded-sm">
+              <feature.icon class="w-5 h-5 sm:w-6 sm:h-6" />
+            </div>
+            <h3 class="font-headline-lg text-lg sm:text-xl uppercase mb-xs sm:mb-sm font-semibold">
+              {feature.title}
+            </h3>
+            <p class="font-body-md text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+              {feature.desc}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
