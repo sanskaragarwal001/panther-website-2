@@ -1,42 +1,42 @@
 ---
 const products = [
   {
-    name: "Deluxe",
+    name: "Panther XL Plus",
     img: "/panther-xl-plus-Photoroom.png",
     range: "120 KM",
     payload: "600 KG",
     battery: "Li-Ion 48V",
   },
   {
-    name: "Super Deluxe",
+    name: "Panther XL",
     img: "/panther-xl-Photoroom.png",
     range: "120 KM",
     payload: "600 KG",
     battery: "Li-Ion 48V",
   },
   {
-    name: "Cargo",
+    name: "Panther XL Cargo",
     img: "/panther-xl-cargo-Photoroom.png",
     range: "120 KM",
     payload: "600 KG",
     battery: "Li-Ion 48V",
   },
   {
-    name: "Panther XL",
+    name: "Panther Deluxe",
     img: "/panther-deluxe.png",
     range: "120 KM",
     payload: "600 KG",
     battery: "Li-Ion 48V",
   },
   {
-    name: "XL Cargo",
+    name: "Panther Cargo",
     img: "/panther-cargo.png",
     range: "120 KM",
     payload: "800 KG",
     battery: "Li-Ion 48V",
   },
   {
-    name: "XL Plus",
+    name: "Panther Super Deluxe",
     img: "/panther-super-deluxe.png",
     range: "140 KM",
     payload: "650 KG",
@@ -46,6 +46,7 @@ const products = [
 ---
 
 <section
+  id="products"
   class="py-xl px-margin-mobile md:px-margin-desktop bg-surface-container"
 >
   <div class="max-w-7xl mx-auto">
@@ -87,9 +88,12 @@ const products = [
                   <span class="text-on-surface font-medium">{p.battery}</span>
                 </div>
               </div>
-              <button class="w-full bg-brand-red text-white py-sm font-label-md text-xs uppercase tracking-widest hover:brightness-110 mt-sm transition-all active:scale-[0.98]">
+              <a
+                href="/contact"
+                class="block text-center mt-sm rounded-sm w-full bg-brand-red text-white font-semibold py-sm font-label-md text-xs uppercase tracking-widest hover:brightness-110 transition-all active:scale-[0.98]"
+              >
                 Enquire Now
-              </button>
+              </a>
             </div>
           </div>
         ))

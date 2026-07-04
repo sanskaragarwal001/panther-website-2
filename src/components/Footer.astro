@@ -1,5 +1,5 @@
 ---
-import { ArrowUp } from "@lucide/astro";
+import { ArrowUp, MapPin, Mail, Phone } from "@lucide/astro";
 ---
 
 <footer class="bg-surface-container-lowest border-t border-white/10 pt-xl">
@@ -12,18 +12,18 @@ import { ArrowUp } from "@lucide/astro";
       </h3>
       <div class="flex space-x-md pt-xs text-on-surface-variant">
         <a
-          class="hover:text-brand-red transition-colors"
-          href="#"
+          class="hover:scale-125 transition-transform"
+          href="https://www.facebook.com/panther.e.rickshaw/"
           aria-label="Facebook"><img src="/facebook.svg" class="size-6" /></a
         >
         <a
-          class="hover:text-brand-red transition-colors"
-          href="#"
+          class="hover:scale-125 transition-transform"
+          href="https://www.instagram.com/panthererickshaw?igsh=emlxdHF5b213cnF3"
           aria-label="Instagram"><img src="/instagram.svg" class="size-6" /></a
         >
         <a
-          class="hover:text-brand-red transition-colors"
-          href="#"
+          class="hover:scale-125 transition-transform"
+          href="https://youtube.com/@panthererickshaw9264?si=_2ELtVAXiP_vJnkE"
           aria-label="Youtube"><img src="/youtube.svg" class="size-6" /></a
         >
       </div>
@@ -38,17 +38,20 @@ import { ArrowUp } from "@lucide/astro";
       <div
         class="flex flex-col space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-on-surface-variant"
       >
-        <a class="hover:text-brand-red transition-colors" href="#"
-          >Lineup Vehicles</a
+        <a
+          class="hover:text-brand-red transition-colors"
+          href="https://pantherev.com/#products">Lineup Vehicles</a
         >
-        <a class="hover:text-brand-red transition-colors" href="#"
+        <a class="hover:text-brand-red transition-colors" href="/contact"
           >Dealership Application</a
         >
-        <a class="hover:text-brand-red transition-colors" href="#"
-          >Why Electric</a
+        <a
+          class="hover:text-brand-red transition-colors"
+          href="https://pantherev.com/#whyus">Why Electric</a
         >
-        <a class="hover:text-brand-red transition-colors" href="#"
-          >Company Profile</a
+        <a
+          class="hover:text-brand-red transition-colors"
+          href="https://pantherev.com/#journey">Company Profile</a
         >
       </div>
     </div>
@@ -60,11 +63,31 @@ import { ArrowUp } from "@lucide/astro";
         Contact
       </h4>
       <div
-        class="flex flex-col space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-on-surface-variant"
+        class="flex flex-col space-y-3 text-xs sm:text-sm text-on-surface-variant"
       >
-        <p>Corporate HQ, New Delhi, India</p>
-        <p>support@panthervehicles.com</p>
-        <p>+91 (11) 4000-XXXX</p>
+        <div class="flex items-start gap-2.5">
+          <MapPin class="w-4 h-4 text-brand-red shrink-0 mt-0.5" />
+          <div>
+            <p>164, Mohkampur</p>
+            <p>Meerut, Uttar Pradesh</p>
+          </div>
+        </div>
+
+        <a
+          href="mailto:panthererickshaw@gmail.com"
+          class="flex items-center gap-2.5 hover:text-brand-red transition-colors w-fit"
+        >
+          <Mail class="w-4 h-4 text-brand-red shrink-0" />
+          <span>panthererickshaw@gmail.com</span>
+        </a>
+
+        <a
+          href="tel:+917900678600"
+          class="flex items-center gap-2.5 hover:text-brand-red transition-colors w-fit"
+        >
+          <Phone class="w-4 h-4 text-brand-red shrink-0" />
+          <span>+91 - 7900678600</span>
+        </a>
       </div>
     </div>
 
@@ -75,7 +98,7 @@ import { ArrowUp } from "@lucide/astro";
         Scroll Top
       </h4>
       <button
-        class="bg-surface-container hover:bg-brand-red text-on-surface hover:text-white p-3 rounded-sm transition-all"
+        class="bg-surface-container hover:bg-brand-red text-on-surface hover:text-white p-3 rounded-sm transition-all cursor-pointer"
         id="scroll-to-top"
         aria-label="Scroll to Top"
       >

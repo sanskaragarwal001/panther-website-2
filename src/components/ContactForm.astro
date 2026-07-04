@@ -1,5 +1,5 @@
 ---
-import { Send, MapPin, Headset, Mail } from "@lucide/astro";
+import { Send, MapPin, Headset, Mail, Phone } from "@lucide/astro";
 ---
 
 <section
@@ -108,7 +108,8 @@ import { Send, MapPin, Headset, Mail } from "@lucide/astro";
           PANTHER ELECTRIC VEHICLES
         </p>
 
-        <div class="flex items-start gap-4 mb-8">
+        <!-- Address Line -->
+        <div class="flex items-start gap-4 mb-4">
           <MapPin class="w-5 h-5 text-brand-red shrink-0 mt-1" />
           <p
             class="font-body-md text-sm sm:text-base text-on-surface-variant max-w-70 leading-relaxed"
@@ -116,6 +117,28 @@ import { Send, MapPin, Headset, Mail } from "@lucide/astro";
             164, Mohkampur, Near Amar Ujala, Meerut, Uttar Pradesh - 250002,
             India
           </p>
+        </div>
+
+        <!-- Corporate Email Link -->
+        <div class="flex items-center gap-4 mb-4">
+          <Mail class="w-5 h-5 text-brand-red shrink-0" />
+          <a
+            href="mailto:panthererickshaw@gmail.com"
+            class="font-body-md text-sm sm:text-base text-on-surface-variant hover:text-brand-red transition-colors"
+          >
+            panthererickshaw@gmail.com
+          </a>
+        </div>
+
+        <!-- Corporate Contact Number Link -->
+        <div class="flex items-center gap-4 mb-8">
+          <Phone class="w-5 h-5 text-brand-red shrink-0" />
+          <a
+            href="tel:+917900678600"
+            class="font-body-md text-sm sm:text-base text-on-surface-variant hover:text-brand-red transition-colors"
+          >
+            +91 - 7900678600
+          </a>
         </div>
       </div>
 
