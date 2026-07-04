@@ -1,5 +1,6 @@
 ---
 import { Menu, X } from "@lucide/astro";
+import Logo from "/public/logo.png";
 ---
 
 <nav
@@ -12,7 +13,12 @@ import { Menu, X } from "@lucide/astro";
     <div
       class="font-headline-xl text-3xl font-bold text-brand-red tracking-tighter cursor-pointer"
     >
-      PANTHER
+      <img
+        src={Logo.src}
+        width={Logo.width}
+        height={Logo.height}
+        class="max-w-xl h-auto"
+      />
     </div>
 
     <div class="hidden lg:flex items-center space-x-lg">
