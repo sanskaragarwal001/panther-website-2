@@ -1,4 +1,6 @@
 ---
+import { Zap, Weight, Milestone, ArrowRight } from "@lucide/astro";
+
 const products = [
   {
     name: "Panther XL Plus",
@@ -6,6 +8,7 @@ const products = [
     range: "120 KM",
     payload: "600 KG",
     battery: "Li-Ion 48V",
+    tag: "Heavy Duty"
   },
   {
     name: "Panther XL",
@@ -13,6 +16,7 @@ const products = [
     range: "120 KM",
     payload: "600 KG",
     battery: "Li-Ion 48V",
+    tag: "Popular"
   },
   {
     name: "Panther XL Cargo",
@@ -20,6 +24,7 @@ const products = [
     range: "120 KM",
     payload: "600 KG",
     battery: "Li-Ion 48V",
+    tag: "Logistics"
   },
   {
     name: "Panther Deluxe",
@@ -27,6 +32,7 @@ const products = [
     range: "120 KM",
     payload: "600 KG",
     battery: "Li-Ion 48V",
+    tag: "Comfort"
   },
   {
     name: "Panther Cargo",
@@ -34,6 +40,7 @@ const products = [
     range: "120 KM",
     payload: "800 KG",
     battery: "Li-Ion 48V",
+    tag: "Max Payload"
   },
   {
     name: "Panther Super Deluxe",
@@ -41,63 +48,103 @@ const products = [
     range: "140 KM",
     payload: "650 KG",
     battery: "Li-Ion 48V High",
+    tag: "Flagship"
   },
 ];
 ---
 
 <section
   id="products"
-  class="py-xl px-margin-mobile md:px-margin-desktop bg-surface-container"
+  class="py-xl px-margin-mobile md:px-margin-desktop bg-surface-container-lowest"
 >
   <div class="max-w-7xl mx-auto">
-    <div class="text-center mb-md sm:mb-xl">
-      <h2
-        class="font-headline-xl text-4xl lg:text-5xl uppercase tracking-tight mb-xs font-bold"
-      >
+    <!-- Header Section -->
+    <div class="flex flex-col items-center text-center mb-12 sm:mb-16">
+      <span class="font-label-sm text-xs text-brand-red uppercase tracking-widest font-bold mb-3 block">
+        High-Performance Fleet
+      </span>
+      <h2 class="font-headline-xl text-4xl lg:text-5xl uppercase tracking-tight font-black text-white">
         Product <span class="text-brand-red">Lineup</span>
       </h2>
-      <div class="w-16 sm:w-24 h-1 bg-brand-red mx-auto"></div>
+      <div class="w-12 h-1 bg-brand-red mt-4 rounded-full"></div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-sm sm:gap-gutter">
+    <!-- Product Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
       {
         products.map((p) => (
-          <div class="glass-card p-sm sm:p-lg flex flex-col sm:flex-row items-center gap-sm sm:gap-md relative overflow-hidden group rounded-sm">
-            <div class="w-full sm:w-1/2 flex justify-center">
+          <div class="group relative bg-background border border-white/5 hover:border-brand-red/30 rounded-sm overflow-hidden flex flex-col transition-all duration-300 shadow-xl hover:shadow-brand-red/5">
+
+            <!-- Top Status Bar & Badge -->
+            <div class="flex justify-between items-center px-5 pt-4 z-10">
+              <span class="font-mono text-[10px] uppercase text-white/40 tracking-wider font-mono">
+                Model // {p.name.split(' ').pop()}
+              </span>
+              <span class="bg-white/5 border border-white/10 text-on-surface-variant group-hover:text-brand-red group-hover:border-brand-red/30 px-2.5 py-0.5 rounded-full font-label-sm text-[10px] uppercase font-semibold tracking-wider transition-colors">
+                {p.tag}
+              </span>
+            </div>
+
+            <!-- Image Container Wrapper with Radial Highlight -->
+            <div class="relative h-56 sm:h-64 flex items-center justify-center p-6 overflow-hidden">
+              <div class="absolute inset-0 bg-radial-gradient from-white/5 to-transparent opacity-50 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+
               <img
                 alt={`Panther ${p.name}`}
-                class="w-[70%] sm:w-full h-auto transform group-hover:scale-105 transition-transform duration-500 object-contain"
+                class="max-w-[80%] h-auto max-h-45 transform group-hover:scale-105 group-hover:-translate-y-2 transition-all duration-500 object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.6)]"
                 src={p.img}
               />
             </div>
-            <div class="w-full sm:w-1/2 space-y-xs sm:space-y-sm">
-              <h3 class="font-headline-lg text-xl sm:text-2xl uppercase text-brand-red font-bold">
-                {p.name}
-              </h3>
-              <div class="grid grid-cols-1 font-label-sm text-[11px] sm:text-xs">
-                <div class="flex justify-between border-b border-white/5 py-1.5">
-                  <span class="text-on-surface-variant">RANGE</span>
-                  <span class="text-on-surface font-medium">{p.range}</span>
-                </div>
-                <div class="flex justify-between border-b border-white/5 py-1.5">
-                  <span class="text-on-surface-variant">PAYLOAD</span>
-                  <span class="text-on-surface font-medium">{p.payload}</span>
-                </div>
-                <div class="flex justify-between border-b border-white/5 py-1.5">
-                  <span class="text-on-surface-variant">BATTERY</span>
-                  <span class="text-on-surface font-medium">{p.battery}</span>
+
+            <!-- Content Area -->
+            <div class="p-6 bg-white/2 border-t border-white/5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-headline-lg text-xl uppercase text-white font-bold tracking-tight mb-4 group-hover:text-brand-red transition-colors">
+                  {p.name}
+                </h3>
+
+                <!-- Spec Grid Blocks -->
+                <div class="grid grid-cols-3 gap-2 mb-6">
+                  <!-- Range Spec -->
+                  <div class="bg-white/5 border border-white/5 rounded-sm p-3 text-center flex flex-col items-center justify-center">
+                    <Milestone class="w-4 h-4 text-brand-red mb-1.5 opacity-80" />
+                    <span class="text-xs font-bold text-white tracking-wide">{p.range}</span>
+                  </div>
+
+                  <!-- Payload Spec -->
+                  <div class="bg-white/5 border border-white/5 rounded-sm p-3 text-center flex flex-col items-center justify-center">
+                    <Weight class="w-4 h-4 text-brand-red mb-1.5 opacity-80" />
+                    <span class="text-xs font-bold text-white tracking-wide">{p.payload}</span>
+                  </div>
+
+                  <!-- Battery Spec -->
+                  <div class="bg-white/5 border border-white/5 rounded-sm p-3 text-center flex flex-col items-center justify-center">
+                    <Zap class="w-4 h-4 text-brand-red mb-1.5 opacity-80" />
+                    <span class="text-[10px] font-bold text-white tracking-tight leading-none pt-0.5">{p.battery}</span>
+                  </div>
                 </div>
               </div>
+
+              <!-- Action Link -->
               <a
                 href="/contact"
-                class="block text-center mt-sm rounded-sm w-full bg-brand-red text-white font-semibold py-sm font-label-md text-xs uppercase tracking-widest hover:brightness-110 transition-all active:scale-[0.98]"
+                class="flex items-center justify-center gap-2 w-full bg-white/5 border border-white/10 group-hover:bg-brand-red text-white font-bold py-3.5 px-4 rounded-sm font-label-md text-xs uppercase tracking-widest transition-all duration-300"
               >
-                Enquire Now
+                <span>Enquire Now</span>
+                <ArrowRight class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
+
           </div>
         ))
       }
     </div>
   </div>
 </section>
+
+<style>
+  /* Subtle radial light effect underneath the vehicle images */
+  .bg-radial-gradient {
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0) 70%);
+  }
+</style>
