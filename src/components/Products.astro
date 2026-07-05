@@ -1,5 +1,5 @@
 ---
-import { Zap, Weight, Milestone, ArrowRight } from "@lucide/astro";
+import { ArrowRight } from "@lucide/astro";
 
 const products = [
   {
@@ -102,27 +102,6 @@ const products = [
                 <h3 class="font-headline-lg text-xl uppercase text-white font-bold tracking-tight mb-4 group-hover:text-brand-red transition-colors">
                   {p.name}
                 </h3>
-
-                <!-- Spec Grid Blocks -->
-                <div class="grid grid-cols-3 gap-2 mb-6">
-                  <!-- Range Spec -->
-                  <div class="bg-white/5 border border-white/5 rounded-sm p-3 text-center flex flex-col items-center justify-center">
-                    <Milestone class="w-4 h-4 text-brand-red mb-1.5 opacity-80" />
-                    <span class="text-xs font-bold text-white tracking-wide">{p.range}</span>
-                  </div>
-
-                  <!-- Payload Spec -->
-                  <div class="bg-white/5 border border-white/5 rounded-sm p-3 text-center flex flex-col items-center justify-center">
-                    <Weight class="w-4 h-4 text-brand-red mb-1.5 opacity-80" />
-                    <span class="text-xs font-bold text-white tracking-wide">{p.payload}</span>
-                  </div>
-
-                  <!-- Battery Spec -->
-                  <div class="bg-white/5 border border-white/5 rounded-sm p-3 text-center flex flex-col items-center justify-center">
-                    <Zap class="w-4 h-4 text-brand-red mb-1.5 opacity-80" />
-                    <span class="text-[10px] font-bold text-white tracking-tight leading-none pt-0.5">{p.battery}</span>
-                  </div>
-                </div>
               </div>
 
               <!-- Action Link -->
